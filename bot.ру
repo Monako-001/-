@@ -3,9 +3,7 @@ import asyncio
 from datetime import datetime
 from aiogram import Bot
 
-# Токен берётся из секретов GitHub (мы настроим это позже)
 TOKEN = os.getenv("BOT_TOKEN")
-# Твой ID в Telegram, чтобы бот знал, кому писать
 CHAT_ID = os.getenv("CHAT_ID")
 
 EVENTS = {
@@ -32,7 +30,6 @@ async def main():
     
     text = "\n".join(lines)
     
-    # Отправляем сообщение и завершаем работу
     await bot.send_message(chat_id=CHAT_ID, text=text)
     await bot.session.close()
 
