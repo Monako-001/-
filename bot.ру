@@ -1,0 +1,40 @@
+import os
+import asyncio
+from datetime import datetime
+from aiogram import Bot
+
+# Токен берётся из секретов GitHub (мы настроим это позже)
+TOKEN = os.getenv("BOT_TOKEN")
+# Твой ID в Telegram, чтобы бот знал, кому писать
+CHAT_ID = os.getenv("CHAT_ID")
+
+EVENTS = {
+    "новый год": datetime(2026, 1, 1, 0, 0),
+    "лето": datetime(2026, 6, 1, 0, 0),
+}
+
+def format_delta(delta):
+    total = int(delta.total_seconds())
+    if total <= 0:
+        return "🎉 Уже наступило!"
+    days = total // 86400
+    hours = (total % 86400) // 3600
+    minutes = (total % 3600) // 60
+    return f"{days} дн. {hours} ч. {minutes} мин."
+
+async def main():
+    bot = Bot(token=TOKEN)
+    now = datetime.now()
+    
+    lines = ["⏳ Осталось (на момент проверки):"]
+    for name, dt in EVENTS.items():
+        lines.append(f"• {name.capitalize()}: {format_delta(dt - now)}")
+    
+    text = "\n".join(lines)
+    
+    # Отправляем сообщение и завершаем работу
+    await bot.send_message(chat_id=CHAT_ID, text=text)
+    await bot.session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
